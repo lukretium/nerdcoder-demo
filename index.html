@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What the Cloud?! · AWS Meetup Roulette</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=five1">
+<link rel="stylesheet" href="style.css">
 <main>
 <header><strong><span>✳</span> Meetup Roulette</strong><span>AWS USER GROUP / NÜRNBERG</span></header>
 <section>
@@ -25,12 +25,10 @@
 <g transform="translate(310 9) rotate(24)" fill="#caff73" stroke="#151124" stroke-width="4"><rect width="55" height="55" rx="10"/><path stroke-linecap="round" stroke-width="8" d="M14 14h0m14 14h0m13 13h0M14 41h0m27-27h0"/></g>
 </svg></section>
 <div class="bar">Talk ideas <span id="count"></span></div>
-<input id="search" type="search" placeholder="Search by title or AWS service" aria-label="Search talks" autocomplete="off">
-<label id="short"><input id="five" type="checkbox"> 5 min only</label>
 <div id="list" aria-live="polite"></div>
 <footer>Community demo · Fictional talks<a href="https://github.com/lukretium/nerdcoder-demo">View on GitHub ↗</a></footer>
 </main>
-<script src="talks.js?v=five1"></script>
+<script src="talks.js"></script>
 <script>
 const list = document.querySelector('#list');
 const draw = document.querySelector('#draw');
@@ -59,12 +57,7 @@ function surprise(items) {
   render([previous, ...items.filter(t => t !== previous)], previous);
   list.querySelector('.picked')?.scrollIntoView({block:'nearest'});
 }
-const search = document.querySelector('#search');
-const five = document.querySelector('#five');
-const visible = () => filterTalks(search.value, { fiveMinOnly: five.checked });
-draw.onclick = () => surprise(visible());
-search.oninput = () => { previous = undefined; render(visible()); };
-five.onchange = search.oninput;
-render(visible());
+draw.onclick = () => surprise(talks);
+render(talks);
 </script>
 </html>
