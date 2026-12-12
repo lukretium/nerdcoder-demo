@@ -20,3 +20,11 @@ test('filterTalks returns all talks in order for a blank query', () => {
 test('filterTalks returns an empty list when nothing matches', () => {
   assert.deepEqual(filterTalks('kubernetes'), []);
 });
+test('filterTalks combines the 5 min toggle with the query', () => {
+  const five = { fiveMinOnly: true };
+  assert.deepEqual(filterTalks('', five).map(t => t.service), ['VPC', 'Lambda']);
+  assert.deepEqual(filterTalks('lambda', five).map(t => t.service), ['Lambda']);
+  assert.deepEqual(filterTalks('s3', five), []);
+  assert.deepEqual(filterTalks('my ', five).map(t => t.service), ['Lambda']);
+  assert.deepEqual(filterTalks('lambda', { fiveMinOnly: false }).map(t => t.service), ['Lambda']);
+});
