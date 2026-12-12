@@ -6,8 +6,4 @@ const talks = [
   { service: 'Bedrock', minutes: 20, title: 'My AI intern wants admin access', pitch: 'Give an agent a coding task in AgentCore and see how little access it actually needs.' },
   { service: 'DynamoDB', minutes: 10, title: 'One hot partition and 99 bored ones', pitch: 'Design a voting app for the meetup. Then let everyone vote for the same talk.' }
 ];
-function filterTalks(query) {
-  const q = String(query ?? '').trim().toLowerCase();
-  return talks.filter(t => t.title.toLowerCase().includes(q) || t.service.toLowerCase().includes(q));
-}
-if (typeof module !== 'undefined') module.exports = { talks, filterTalks };
+if (typeof module !== 'undefined') module.exports = { talks };
