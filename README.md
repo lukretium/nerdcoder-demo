@@ -1,5 +1,13 @@
-# Nerdcoder Demo-Shop
+# What the Cloud?!
 
-Synthetischer Produktkatalog ohne externe Abhängigkeiten oder Daten. Node 24, Tests: node --test.
+[Play AWS Meetup Roulette](https://lukretium.github.io/nerdcoder-demo/). Six fictional talks, one random pick. Open index.html locally or run `python3 -m http.server 8080`. Run `node --test` for the tests. No dependencies or credentials required.
 
-Aufgabe: filterProducts(query) implementieren und exportieren. Suche nach Teilbegriffen in Name oder Kategorie, unabhängig von Groß- und Kleinschreibung. Rand-Leerzeichen ignorieren. Eine leere Suche liefert alle Produkte in unveränderter Reihenfolge. Keine Treffer geben eine leere Liste. Tests für diese Fälle ergänzen. Tests ausführen und nur im lokalen Demo-Branch committen. Kein Push, kein Deployment.
+## Live task 1. Find a talk
+
+Add a visible search field above the talks. Implement and export `filterTalks(query)` in talks.js for Node and use the same function in the browser. Match substrings in the title or AWS service, ignoring case and surrounding whitespace. A blank query returns all talks in their original order. No match returns an empty list. Update as the user types. Surprise me must pick only visible talks. Add tests and run them.
+
+## Live task 2. Five minutes left
+
+Add a toggle labelled “5 min only”. Combine it with search and random selection. Clearing the toggle must preserve the query. Test both filters together.
+
+GitHub Pages publishes the root of main. A local sync alone does not publish changes.
