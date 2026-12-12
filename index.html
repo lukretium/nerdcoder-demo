@@ -25,6 +25,7 @@
 <g transform="translate(310 9) rotate(24)" fill="#caff73" stroke="#151124" stroke-width="4"><rect width="55" height="55" rx="10"/><path stroke-linecap="round" stroke-width="8" d="M14 14h0m14 14h0m13 13h0M14 41h0m27-27h0"/></g>
 </svg></section>
 <div class="bar">Talk ideas <span id="count"></span></div>
+<input id="search" type="search" placeholder="Search by title or AWS service" aria-label="Search talks" autocomplete="off">
 <div id="list" aria-live="polite"></div>
 <footer>Community demo · Fictional talks<a href="https://github.com/lukretium/nerdcoder-demo">View on GitHub ↗</a></footer>
 </main>
@@ -57,7 +58,10 @@ function surprise(items) {
   render([previous, ...items.filter(t => t !== previous)], previous);
   list.querySelector('.picked')?.scrollIntoView({block:'nearest'});
 }
-draw.onclick = () => surprise(talks);
-render(talks);
+const search = document.querySelector('#search');
+const visible = () => filterTalks(search.value);
+draw.onclick = () => surprise(visible());
+search.oninput = () => { previous = undefined; render(visible()); };
+render(visible());
 </script>
 </html>
