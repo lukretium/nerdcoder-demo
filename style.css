@@ -31,3 +31,7 @@ article p{font-size:16px;color:#514b5d;letter-spacing:-.018em}
 footer{padding:24px 0;font-size:12px}a{color:inherit}
 @media(max-width:850px){#list{grid-template-columns:1fr 1fr}.cloud{width:30%}}
 @media(max-width:640px){#list{grid-template-columns:1fr}section{padding:25px 20px}header,footer{font-size:11px}header>span{max-width:118px;text-align:right}header strong{font-size:16px}button{padding:12px 16px;font-size:15px;margin-top:28px}.cloud{width:37%;top:auto;bottom:2%;right:0;transform:none}h1{font-size:9.6vw}section p{font-size:16px;max-width:65%}.bar{margin-top:22px}}
+#search{display:block;width:100%;margin:0 0 16px;padding:14px 20px;font:500 17px Inter,Arial,sans-serif;letter-spacing:-.02em;color:#151124;background:white;border:1px solid #dedad2;border-radius:99px}
+#search:focus-visible{outline:3px solid #5227d6;outline-offset:2px}
+#short{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin:0 0 16px;font:600 15px Inter,Arial,sans-serif;cursor:pointer}
+#short input{width:18px;height:18px;accent-color:#5227d6}
