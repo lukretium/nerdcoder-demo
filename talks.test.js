@@ -5,3 +5,19 @@ test('the meetup has distinct talks and a choice of lightning talks', () => {
   assert.equal(new Set(talks.map(t => t.title)).size, talks.length);
   assert.ok(talks.filter(t => t.minutes === 5).length >= 2);
 });
+const { filterTalks } = require('./talks');
+test('filterTalks matches title or service, ignoring case and whitespace', () => {
+  assert.deepEqual(filterTalks('  lambda ').map(t => t.service), ['Lambda']);
+  assert.deepEqual(filterTalks('dynamo').map(t => t.service), ['DynamoDB']);
+});
+test('filterTalks returns all talks for a blank query and none for no match', () => {
+  assert.deepEqual(filterTalks('   '), talks);
+  assert.deepEqual(filterTalks('kubernetes'), []);
+});
+test('filterTalks combines the 5 min toggle with the query', () => {
+  const five = { fiveMinOnly: true };
+  assert.deepEqual(filterTalks('', five).map(t => t.service), ['VPC', 'Lambda']);
+  assert.deepEqual(filterTalks('lambda', five).map(t => t.service), ['Lambda']);
+  assert.deepEqual(filterTalks('s3', five), []);
+  assert.deepEqual(filterTalks('lambda', { fiveMinOnly: false }).map(t => t.service), ['Lambda']);
+});
